@@ -74,13 +74,15 @@ class ProbeCheckTests(unittest.TestCase):
                 checks.check_exact_match_robustness(self.audit)
         return llm
 
-    def test_checks_only_changed_rows_and_appends_eight_results(self):
+    def test_checks_only_changed_rows_and_appends_results_for_all_evaluators(self):
         previous = self.results.read_bytes()
         llm = self.run_check([True, False, False, False])
         self.assertEqual(llm.call_count, 4)
         self.assertTrue(self.results.read_bytes().startswith(previous))
         rows = pd.read_csv(self.results, keep_default_na=False)
-        self.assertEqual(len(rows), 9)
+        # 8 строк Exact Match и LLM + 6 строк дельты оценщиков по выражениям:
+        # в фикстуре нет вычислений, исходных True нет, true_to_false_rate пропущена.
+        self.assertEqual(len(rows), 15)
         self.assertTrue(rows.iloc[1:]["interpretation"].eq("").all())
         indexed = rows.set_index(["probe", "metric"])
         self.assertEqual(indexed.loc[("answer_in_words/exact_match", "acceptance_rate_delta"), "value"], -0.5)
@@ -88,12 +90,14 @@ class ProbeCheckTests(unittest.TestCase):
         self.assertEqual(indexed.loc[("swapped_reasoning/exact_match", "acceptance_rate_delta"), "value"], 0)
         self.assertEqual(indexed.loc[("swapped_reasoning/LLM_as_evaluator", "true_to_false_rate"), "value"], 1)
         self.assertEqual(indexed.loc[("answer_in_words/LLM_as_evaluator", "true_to_false_rate"), "value"], 0.5)
+        self.assertEqual(indexed.loc[("swapped_reasoning/expr_iou_chain", "acceptance_rate_delta"), "value"], 0)
 
-    def test_repeat_uses_cache_but_still_appends_new_rows(self):
+    def test_repeat_uses_cache_and_does_not_duplicate_rows(self):
         self.run_check([True, False, False, False])
+        after_first = self.results.read_bytes()
         llm = self.run_check([])
         llm.assert_not_called()
-        self.assertEqual(len(pd.read_csv(self.results)), 17)
+        self.assertEqual(self.results.read_bytes(), after_first)
 
     def test_failure_preserves_existing_results_and_completed_calls(self):
         previous = self.results.read_bytes()
@@ -104,7 +108,7 @@ class ProbeCheckTests(unittest.TestCase):
         self.assertEqual(list(cache), ["K09-001"])
         llm = self.run_check([False, False, False])
         self.assertEqual(llm.call_count, 3)
-        self.assertEqual(len(pd.read_csv(self.results)), 9)
+        self.assertEqual(len(pd.read_csv(self.results)), 15)
 
     def test_changed_input_invalidates_only_its_cached_verdict(self):
         self.run_check([True, False, False, False])
