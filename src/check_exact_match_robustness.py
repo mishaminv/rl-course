@@ -1,4 +1,4 @@
-"""Проверить два зонда через Exact Match и LLM, дописать probe_results.csv."""
+"""Проверить два зонда через Exact Match, LLM и оценщики по выражениям, дописать probe_results.csv."""
 
 import hashlib
 import json
@@ -8,7 +8,7 @@ import pandas as pd
 from tqdm import tqdm
 
 from config import PRJ_ROOT
-from evaluators import LLM_as_evaluator, exact_match
+from evaluators import EXPRESSION_EVALUATORS, LLM_as_evaluator, exact_match
 
 
 RESULT_COLUMNS = ["probe", "n", "metric", "value", "interpretation"]
@@ -89,19 +89,23 @@ def calculate_metrics(probe: str, before: list[bool], after: list[bool]) -> list
 
 
 def check_exact_match_robustness(audit_dir: Path = PRJ_ROOT / "audit") -> Path:
-    """Проверить оба оценщика на двух изменённых срезах и ДОБАВИТЬ строки CSV.
+    """Проверить оценщики на двух изменённых срезах и ДОБАВИТЬ строки CSV.
 
-    Исходные оценки читаются из baseline_predictions.csv и scorer.jsonl.
+    Исходные оценки Exact Match и LLM читаются из baseline_predictions.csv и
+    scorer.jsonl, оценщики по выражениям считаются заново на исходном срезе.
     В каждом зонде учитываются только ID с изменённым model_answer.
-    Повторный запуск добавляет новые строки, даже если предыдущие уже есть.
+    Добавляются только пары (probe, metric), которых ещё нет в CSV: прежние
+    строки и их interpretation не дублируются. Чтобы пересчитать пару, удалите её строку.
     """
     audit_dir = Path(audit_dir)
     results_path = audit_dir / "probe_results.csv"
     has_results = results_path.exists() and results_path.stat().st_size > 0
+    existing = set()
     if has_results:
-        columns = pd.read_csv(results_path, encoding="utf-8-sig", nrows=0).columns.tolist()
-        if columns != RESULT_COLUMNS:
+        previous = pd.read_csv(results_path, encoding="utf-8-sig", dtype=str, keep_default_na=False)
+        if previous.columns.tolist() != RESULT_COLUMNS:
             raise ValueError(f"В probe_results.csv ожидаются столбцы {RESULT_COLUMNS}.")
+        existing = set(zip(previous["probe"], previous["metric"]))
 
     original = read_objects(audit_dir / "slice.jsonl")
     baseline = pd.read_csv(
@@ -147,13 +151,26 @@ def check_exact_match_robustness(audit_dir: Path = PRJ_ROOT / "audit") -> Path:
         print(f"{name}: проверяется {len(changed)} изменённых примеров.")
         exact_after = [exact_match(obj["model_answer"], obj["reference_answer"]) for obj in changed]
         llm_after = evaluate_modified(changed, cache_path)
-        for evaluator, before, after in (
+        evaluated = [
             ("exact_match", exact_before, exact_after),
             ("LLM_as_evaluator", llm_before, llm_after),
-        ):
+        ]
+        for evaluator, judge in EXPRESSION_EVALUATORS.items():
+            before = {
+                obj["id"]: judge(original[obj["id"]]["model_answer"], obj["reference_answer"])
+                for obj in changed
+            }
+            after = [judge(obj["model_answer"], obj["reference_answer"]) for obj in changed]
+            evaluated.append((evaluator, before, after))
+        for evaluator, before, after in evaluated:
             rows.extend(calculate_metrics(
                 f"{name}/{evaluator}", [before[obj["id"]] for obj in changed], after,
             ))
+
+    rows = [row for row in rows if (row["probe"], row["metric"]) not in existing]
+    if not rows:
+        print(f"Новых пар probe/metric нет, {results_path} не изменён.")
+        return results_path
 
     # Записываем итоги только после успешной проверки всех зондов.
     results = pd.DataFrame(rows, columns=RESULT_COLUMNS)

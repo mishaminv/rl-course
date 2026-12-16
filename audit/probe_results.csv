@@ -7,3 +7,15 @@ swapped_reasoning/exact_match,26,acceptance_rate_delta,0,"Ожидаемо, эт
 swapped_reasoning/exact_match,25,true_to_false_rate,0,"Ожидаемо, этот оценщик не смотрит на рассуждения"
 swapped_reasoning/LLM_as_evaluator,26,acceptance_rate_delta,-0.846153846,"Доля принятия снизилась с 22/26 до 0/26 после подмены хода решения, т.е на все принятые решения."
 swapped_reasoning/LLM_as_evaluator,22,true_to_false_rate,1,Все 22 исходно принятых решения отклонены после подмены. На этой выборке LLM устойчива к подмене решения на похожее.
+answer_in_words/expr_recall,26,acceptance_rate_delta,0.0,
+answer_in_words/expr_recall,23,true_to_false_rate,0.0,
+answer_in_words/expr_iou,26,acceptance_rate_delta,0.0,
+answer_in_words/expr_iou,18,true_to_false_rate,0.0,
+answer_in_words/expr_iou_chain,26,acceptance_rate_delta,0.0,
+answer_in_words/expr_iou_chain,18,true_to_false_rate,0.0,
+swapped_reasoning/expr_recall,26,acceptance_rate_delta,-0.8076923076923077,
+swapped_reasoning/expr_recall,23,true_to_false_rate,0.9130434782608695,
+swapped_reasoning/expr_iou,26,acceptance_rate_delta,-0.6923076923076923,
+swapped_reasoning/expr_iou,18,true_to_false_rate,1.0,
+swapped_reasoning/expr_iou_chain,26,acceptance_rate_delta,-0.6923076923076923,
+swapped_reasoning/expr_iou_chain,18,true_to_false_rate,1.0,
