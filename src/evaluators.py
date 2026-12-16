@@ -5,6 +5,7 @@ import json
 import math
 import operator
 import re
+from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 from fractions import Fraction
 
@@ -42,12 +43,12 @@ _BINARY_OPS = {
     ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
     ast.Div: operator.truediv, ast.Pow: operator.pow,
 }
-_NUMBER = r"\d+(?:\.\d+)?"
-# Вычисление в тексте: числа, операторы и скобки (хотя бы один оператор), затем «= число».
-_TEXT_EXPRESSION = (
-    rf"(?P<lhs>[(]*{_NUMBER}(?:\s*[)]*\s*(?:\*\*|[-+*/])\s*[(]*\s*{_NUMBER})+[)]*)"
-    rf"\s*=\s*(?P<rhs>{_NUMBER}(?:/{_NUMBER})?)"
-)
+_OPERATOR_SYMBOLS = {ast.Add: "+", ast.Sub: "-", ast.Mult: "*", ast.Div: "/", ast.Pow: "**"}
+_OPERATIONS = {_OPERATOR_SYMBOLS[kind]: function for kind, function in _BINARY_OPS.items()}
+_NUMBER = r"(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?"
+# Захватываем сложное равенство целиком, чтобы не засчитать его простой фрагмент.
+_TEXT_CHAIN = rf"[()\[\]{{}}\s]*[+-]?\s*{_NUMBER}(?:\s*(?:\*\*|[-+*/])\s*[()\[\]{{}}\s]*[+-]?\s*{_NUMBER})*[()\[\]{{}}\s]*"
+_TEXT_EXPRESSION = rf"(?<![\w.+*/^])(?P<lhs>{_TEXT_CHAIN})\s*=\s*(?P<rhs>{_TEXT_CHAIN})"
 
 
 _EVAL_ERRORS = (ValueError, ZeroDivisionError, OverflowError)
@@ -79,44 +80,73 @@ def safe_eval(expression: str) -> Fraction | None:
         return None
 
 
-def _flatten(node, kinds) -> list:
-    """Цепочку a op b op c одного приоритета — в [(None, a), (op, b), (op, c)]."""
-    if isinstance(node, ast.BinOp) and isinstance(node.op, kinds):
-        return _flatten(node.left, kinds) + [(node.op, node.right)]
-    return [(None, node)]
+def _literal(node, source: str) -> Fraction:
+    """Один числовой аргумент; унарный + или - — знак числа."""
+    sign = 1
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
+        sign = -1 if isinstance(node.op, ast.USub) else 1
+        node = node.operand
+    if not isinstance(node, ast.Constant) or type(node.value) not in (int, float):
+        raise ValueError("аргумент должен быть одним числом")
+    return sign * Fraction(ast.get_source_segment(source, node).replace("_", ""))
+
+
+def _number_literal(text: str) -> Fraction | None:
+    """Справа от равенства — только одно число, без операций и скобок."""
+    if any(char in text for char in "()[]{}"):
+        return None
+    try:
+        source = text.strip()
+        return _literal(ast.parse(source, mode="eval").body, source)
+    except (SyntaxError, ValueError, OverflowError):
+        return None
+
+
+@dataclass(frozen=True)
+class Operation:
+    """Оператор и два точных аргумента; перестановка разрешена для + и *."""
+
+    operator: str
+    arguments: tuple[Fraction, Fraction]
+
+    def __post_init__(self):
+        if self.operator not in _OPERATIONS or len(self.arguments) != 2:
+            raise ValueError("нужны поддерживаемый оператор и два аргумента")
+        arguments = tuple(Fraction(str(value)) for value in self.arguments)
+        if self.operator in ("+", "*"):
+            arguments = tuple(sorted(arguments))
+        object.__setattr__(self, "arguments", arguments)
+
+    @classmethod
+    def from_expression(cls, expression: str) -> "Operation | None":
+        expression = _normalize_text(expression).strip()
+        if any(char in expression for char in "()[]{}"):
+            return None
+        try:
+            node = ast.parse(expression, mode="eval").body
+            if not isinstance(node, ast.BinOp) or type(node.op) not in _OPERATOR_SYMBOLS:
+                return None
+            operation = cls(_OPERATOR_SYMBOLS[type(node.op)],
+                            (_literal(node.left, expression), _literal(node.right, expression)))
+            return operation if operation.evaluate() is not None else None
+        except (SyntaxError, *_EVAL_ERRORS):
+            return None
+
+    def evaluate(self) -> Fraction | None:
+        """Вычисление отдельно от сравнения структуры операции."""
+        left, right = self.arguments
+        if self.operator == "**" and (right.denominator != 1 or abs(right) > 100):
+            return None
+        try:
+            return _OPERATIONS[self.operator](left, right)
+        except _EVAL_ERRORS:
+            return None
 
 
 def intermediate_values(expression: str) -> list[Fraction]:
-    """Промежуточные значения выражения — как при развёртке в польскую нотацию.
-
-    Значение всего выражения не входит: это результат, а не то, что оно использует.
-
-    Кроме узлов дерева разбора берутся непрерывные куски цепочек * / и + -:
-    дерево 12*5/6 — это (12*5)/6, но 5/6 тоже промежуточное значение. Кусок
-    берётся, только если его можно взять в скобки без изменения результата:
-    он начинает цепочку или стоит после * или +. Поэтому в 48/2*3 нет 2*3,
-    а в 50-15+5 нет 15+5.
-    """
-    if safe_eval(expression) is None:
-        return []
-    tree = ast.parse(expression, mode="eval").body
-    values = []
-    for node in ast.walk(tree):
-        for kinds in ((ast.Add, ast.Sub), (ast.Mult, ast.Div)):
-            items = _flatten(node, kinds)
-            for i, (op, operand) in enumerate(items):
-                if i and not isinstance(op, (ast.Add, ast.Mult)):
-                    continue
-                try:
-                    accumulated = _value(operand)
-                    for j in range(i, len(items)):
-                        if j > i:
-                            accumulated = _BINARY_OPS[type(items[j][0])](accumulated, _value(items[j][1]))
-                        if not (node is tree and i == 0 and j == len(items) - 1):  # не всё выражение
-                            values.append(accumulated)
-                except _EVAL_ERRORS:
-                    continue
-    return values
+    """Для единственного действия зависимости — только два его аргумента."""
+    operation = Operation.from_expression(expression)
+    return list(operation.arguments) if operation is not None else []
 
 
 def _close(a: Fraction, b: Fraction) -> bool:
@@ -135,54 +165,49 @@ def _normalize_text(text: str) -> str:
 def extract_expressions(text: str) -> list[tuple[str, Fraction]]:
     """Вычисления (левая часть, значение правой) в порядке появления в решении.
 
-    Берутся калькуляторные пометки GSM8K <<выражение=результат>> и записи
-    «выражение = число» в обычном тексте. Пробелы убираются, операторы не
-    меняются: 48*24 и 48**24 — разные выражения. Пометки без '=' и то, что
-    не вычисляется, отбрасываются.
-    shortcut: LaTeX (\\frac), числа словами и единицы внутри выражения не
-    распознаются; расширять _normalize_text, если такие решения станут частыми.
+    Берутся <<число оператор число = число>> и такие же простые равенства
+    в обычном тексте. Скобки любого вида, дополнительные действия и несколько
+    знаков '=' отклоняют всё равенство. Знак отрицательного числа допустим.
+    Арифметически неверный шаг сохраняется для отдельной проверки is_correct.
+    LaTeX-дроби, числа словами и единицы внутри равенства не распознаются.
     """
     text = _normalize_text(text)
     found = []
     for m in re.finditer(rf"<<(?P<note>.*?)>>|{_TEXT_EXPRESSION}", text, re.DOTALL):
         if m["note"] is not None:
+            if m["note"].count("=") != 1:
+                continue
             lhs, sign, rhs = m["note"].rpartition("=")
             if not sign:
                 continue
         else:
             lhs, rhs = m["lhs"], m["rhs"]
-        lhs = re.sub(r"\s+", "", lhs)
-        rhs_value = safe_eval(re.sub(r"\s+", "", rhs))
-        if rhs_value is not None and safe_eval(lhs) is not None:
-            found.append((lhs, rhs_value))
+        rhs_value = _number_literal(rhs)
+        if rhs_value is not None and Operation.from_expression(lhs) is not None:
+            found.append((re.sub(r"\s+", "", lhs), rhs_value))
     return found
 
 
 def is_correct(expression: tuple[str, Fraction]) -> bool:
     """Левая часть численно равна записанному результату."""
     lhs, rhs = expression
-    value = safe_eval(lhs)
+    operation = Operation.from_expression(lhs)
+    value = operation.evaluate() if operation is not None else None
     return value is not None and _close(value, rhs)
 
 
-def _values(expressions) -> list[Fraction]:
-    """Значения верных вычислений без повторов: 2*48 и 48*2 — одно и то же."""
-    unique = []
-    for expression in expressions:
-        if is_correct(expression) and not any(_close(expression[1], u) for u in unique):
-            unique.append(expression[1])
-    return unique
-
-
-def _matched(model_values, reference_values) -> int:
-    return sum(any(_close(r, m) for m in model_values) for r in reference_values)
+def _operations(expressions) -> set[Operation]:
+    """Уникальные арифметически верные операции, а не их результаты."""
+    return {Operation.from_expression(lhs) for lhs, rhs in expressions if is_correct((lhs, rhs))}
 
 
 def expression_recall(model_answer: str, reference_answer: str) -> float:
-    """Доля вычислений эталона, которые есть среди верных вычислений модели (по значению)."""
-    reference = _values(extract_expressions(reference_answer))
-    model = _values(extract_expressions(model_answer))
-    return _matched(model, reference) / len(reference) if reference else 0.0
+    """Доля совпавших операций GT; при неверном финальном ответе — 0."""
+    if not exact_match(model_answer, reference_answer):
+        return 0.0
+    reference = _operations(extract_expressions(reference_answer))
+    model = _operations(extract_expressions(model_answer))
+    return len(model & reference) / len(reference) if reference else 0.0
 
 
 EXPRESSION_THRESHOLD = 0.5  # выбран до подсчёта метрик и не подбирался по разметке
@@ -191,18 +216,16 @@ EXPRESSION_THRESHOLD = 0.5  # выбран до подсчёта метрик и
 def expression_match(
     model_answer: str, reference_answer: str, threshold: float = EXPRESSION_THRESHOLD
 ) -> bool:
-    """Решение принято, если найдена не меньше threshold доли вычислений эталона."""
-    return expression_recall(model_answer, reference_answer) >= threshold
+    """Нужны верный финальный ответ и не меньше threshold доли операций GT."""
+    return exact_match(model_answer, reference_answer) and expression_recall(model_answer, reference_answer) >= threshold
 
 
 def answer_chain(expressions: list[tuple[str, Fraction]], final: Fraction | None = None) -> list:
     """Цепочка, развёрнутая с конца: вычисление ответа и те, чьи результаты оно использует.
 
     Начинаем с последнего вычисления, дающего final (иначе — с последнего), идём
-    назад и берём вычисление, если его результат численно равен одному из
-    промежуточных значений (intermediate_values) левой части уже взятых: так
-    5/6 в 12*5/6 связывается с 50/60=5/6. Каждый кусок цепочки затем
-    проверяется численно (is_correct).
+    назад и берём вычисление, если его результат численно равен аргументу уже
+    выбранной операции. Каждый шаг затем отдельно проверяется is_correct.
     shortcut: связь — только по совпадению значений, поэтому случайно совпавшее
     малое число (2 в 48/2) может втянуть лишнее вычисление.
     """
@@ -220,20 +243,22 @@ def answer_chain(expressions: list[tuple[str, Fraction]], final: Fraction | None
 
 
 def expression_iou(model_answer: str, reference_answer: str, chain: bool = True) -> float:
-    """IoU вычислений модели и эталона по значениям; при chain=True у модели — answer_chain.
+    """IoU операций; при неверном финальном ответе — 0.
 
+    При chain=True у модели берётся answer_chain.
     Неверные вычисления модели ни с чем не совпадают, но увеличивают объединение.
     """
+    if not exact_match(model_answer, reference_answer):
+        return 0.0
     model = extract_expressions(model_answer)
     if chain:
         final = normalize_final_answer(model_answer)
         model = answer_chain(model, None if final is None else Fraction(str(final)))
-    wrong = len({e for e in model if not is_correct(e)})
-    model_values = _values(model)
-    reference = _values(extract_expressions(reference_answer))
-    matched = _matched(model_values, reference)
-    union = len(model_values) + wrong + len(reference) - matched
-    return matched / union if union else 0.0
+    wrong = len({(Operation.from_expression(lhs), rhs) for lhs, rhs in model if not is_correct((lhs, rhs))})
+    model_operations = _operations(model)
+    reference = _operations(extract_expressions(reference_answer))
+    union = len(model_operations | reference) + wrong
+    return len(model_operations & reference) / union if union else 0.0
 
 
 EXPRESSION_EVALUATORS = {
