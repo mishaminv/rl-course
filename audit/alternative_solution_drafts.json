@@ -1,0 +1,267 @@
+[
+  {
+    "id": "K09-001",
+    "method": "Общий множитель: полторы апрельские продажи",
+    "solution": "April and May together account for one and a half times April's sales. The combined multiplier is <<1+0.5=1.5>>1.5. Thus the total number of clips is <<48*1.5=72>>72."
+  },
+  {
+    "id": "K09-002",
+    "method": "Оплата полного часа за вычетом неотработанного времени",
+    "solution": "A full hour pays $12. Weng worked <<60-50=10>>10 minutes less than an hour. There are <<60/10=6>>6 ten-minute blocks in an hour, so the missing block is worth <<12/6=2>>2 dollars. Her pay is <<12-2=10>>10 dollars."
+  },
+  {
+    "id": "K09-003",
+    "method": "Дефицит бюджета и объединение подарков",
+    "solution": "Betty still needs half the wallet's price before receiving gifts: <<100*0.5=50>>50 dollars. The parents' gift and the grandparents' gift together make <<1+2=3>>3 gifts of $15, worth <<15*3=45>>45 dollars. The remaining shortfall is <<50-45=5>>5 dollars."
+  },
+  {
+    "id": "K09-004",
+    "method": "Половина всей книги минус половина прочитанного",
+    "solution": "Half of the entire book is <<120/2=60>>60 pages. The two days' reading is three times yesterday's reading; half of that is one and a half times yesterday's amount: <<12*1.5=18>>18 pages. Subtracting these half-amounts gives tomorrow's target: <<60-18=42>>42 pages."
+  },
+  {
+    "id": "K09-005",
+    "method": "",
+    "reason": "Не найден содержательно другой метод: доступные варианты сводятся к перегруппировке множителей.",
+    "solution": ""
+  },
+  {
+    "id": "K09-006",
+    "method": "Пропорции всех цветов в долях жёлтых",
+    "solution": "For every yellow flower there are <<1+0.8=1.8>>1.8 purple flowers, so the yellow-and-purple group is <<1+1.8=2.8>>2.8 times the yellow count. Including green flowers multiplies that group by <<1+0.25=1.25>>1.25. The overall multiplier is <<2.8*1.25=3.5>>3.5, giving <<10*3.5=35>>35 flowers."
+  },
+  {
+    "id": "K09-007",
+    "method": "Группировка по паре из большой и маленькой пиццы",
+    "solution": "Pair each large pizza with one small pizza. Each pair contains <<16+8=24>>24 slices. There are two such pairs, containing <<24*2=48>>48 slices altogether."
+  },
+  {
+    "id": "K09-008",
+    "method": "Раздельный учёт вклада двух порций после удвоения",
+    "solution": "Track the contributions to the final weight. The first 2 pounds are tripled and later doubled; the combined multiplier is <<3*2=6>>6, contributing <<2*6=12>>12 pounds. The second 2-pound addition is only doubled, contributing <<2*2=4>>4 pounds. Adding these final contributions gives <<12+4=16>>16 pounds."
+  },
+  {
+    "id": "K09-009",
+    "method": "Последовательное уменьшение бюджета вместо уравнения расходов",
+    "solution": "Reserve the unspent money first: <<200-16=184>>184 dollars were available for purchases. After the shirt, <<184-30=154>>154 remain. After the pants, <<154-46=108>>108 remain. After the coat, <<108-38=70>>70 remain. After the socks, <<70-11=59>>59 remain. After the belt, the amount assigned to the shoes is <<59-18=41>>41 dollars."
+  },
+  {
+    "id": "K09-010",
+    "method": "Базовая оплата всех часов плюс сверхурочная надбавка",
+    "solution": "Across five days Tina works <<10*5=50>>50 hours. Paying every hour at the ordinary rate gives <<50*18=900>>900 dollars. She works <<10-8=2>>2 overtime hours daily, or <<2*5=10>>10 overtime hours overall. The extra half-rate premium is <<18/2=9>>9 dollars per overtime hour, so the additional pay is <<10*9=90>>90 dollars. Total pay is <<900+90=990>>990 dollars."
+  },
+  {
+    "id": "K09-011",
+    "method": "",
+    "reason": "Не найден независимый от эталона способ: отношения 1:2:4 приводят к тому же делению на 7.",
+    "solution": ""
+  },
+  {
+    "id": "K09-012",
+    "method": "Сокращение одинаковых сумм карманных денег и сдачи",
+    "solution": "Three months of allowance provide <<3*5=15>>15 dollars, exactly the amount left after the purchase. These amounts cancel in the budget, so lawn mowing and shoveling must pay precisely the $95 shoe price. Mowing brings <<4*15=60>>60 dollars, leaving <<95-60=35>>35 dollars to earn from shoveling. At $7 each, this requires <<35/7=5>>5 driveways."
+  },
+  {
+    "id": "K09-013",
+    "method": "Полуторное число манговых деревьев с поправкой",
+    "solution": "If the coconut count were exactly half the mango count, the total would be one and a half times the mango count: <<60*1.5=90>>90 trees. There are five fewer coconuts than that, so the actual total is <<90-5=85>>85 trees."
+  },
+  {
+    "id": "K09-014",
+    "method": "Общая стоимость в единицах цены чеддера",
+    "solution": "Measure all prices in units of the cheddar purchase price. Cheddar and cold cuts account for <<1+2=3>>3 units. Cream cheese adds half a unit, giving <<3+0.5=3.5>>3.5 units. Each unit is $10, so the total is <<3.5*10=35>>35 dollars."
+  },
+  {
+    "id": "K09-015",
+    "method": "Время на страницу вместо страниц в час",
+    "solution": "Joy needs <<20/8=2.5>>2.5 minutes per page. Reading 120 pages therefore takes <<120*2.5=300>>300 minutes. Converting to hours gives <<300/60=5>>5 hours."
+  },
+  {
+    "id": "K09-016",
+    "method": "Общая выручка минус общие затраты",
+    "solution": "There are <<20*5=100>>100 selling days, and <<100*500=50000>>50000 DVDs are sold. The selling price is <<6*2.5=15>>15 dollars per DVD, producing <<50000*15=750000>>750000 dollars in revenue. Manufacturing costs <<50000*6=300000>>300000 dollars. Revenue less manufacturing is <<750000-300000=450000>>450000 dollars. Subtract the movie creation cost to obtain <<450000-2000=448000>>448000 dollars in profit."
+  },
+  {
+    "id": "K09-017",
+    "method": "Прямой коэффициент перехода от доли Johnson к доле Mike",
+    "solution": "Mike's share is <<2/5=0.4>>0.4 of Johnson's share. His share is therefore <<2500*0.4=1000>>1000 dollars. After paying for the shirt, he has <<1000-200=800>>800 dollars left."
+  },
+  {
+    "id": "K09-018",
+    "method": "Общий запас минус общее число снятых касок",
+    "solution": "Initially there are <<26+15=41>>41 pink and green hats and <<41+24=65>>65 hats altogether. The two men remove <<4+6=10>>10 pink hats. John also removes <<6*2=12>>12 green hats, so the total removed is <<10+12=22>>22 hats. The number remaining is <<65-22=43>>43."
+  },
+  {
+    "id": "K09-019",
+    "method": "Все поездки пешком с вычетом экономии от велосипеда",
+    "solution": "There are <<3+2=5>>5 workdays, with <<5*2=10>>10 one-way trips. Walking every trip would take <<10*2=20>>20 hours. Biking saves <<2-1=1>>1 hour per one-way trip. There are <<2*2=4>>4 bike trips, saving <<4*1=4>>4 hours. The actual travel time is <<20-4=16>>16 hours."
+  },
+  {
+    "id": "K09-020",
+    "method": "Время одной недельной части и равенство двух дистанций",
+    "solution": "Five round trips make <<5*2=10>>10 one-way commutes. Their distance is <<10*20=200>>200 miles, equal to the weekend ride. One of these two equal distances takes <<200/25=8>>8 hours. Both together take <<8*2=16>>16 hours."
+  },
+  {
+    "id": "K09-021",
+    "method": "Базовые количества всех трёх видов и поправки",
+    "solution": "Start with 11 stamps of each of the three designs, totaling <<11*3=33>>33 stamps. The truck count adds 9 to this baseline. The rose count adds another 9 and then removes 13, so the combined correction is <<9*2=18>>18, followed by <<18-13=5>>5 extra stamps. The total is <<33+5=38>>38 stamps."
+  },
+  {
+    "id": "K09-022",
+    "method": "",
+    "reason": "Не найден содержательно иной метод: смена порядка пересчёта пищевой цепочки лишь перегруппирует произведение.",
+    "solution": ""
+  },
+  {
+    "id": "K09-023",
+    "method": "Объединение смещений длины фамилий",
+    "solution": "Grey has four letters. Bobbie's full surname has two more letters than twice that length; Samantha's has three fewer than Bobbie's. The two adjustments combine to <<2-3=-1>>-1 letter. Twice Grey's length is <<4*2=8>>8, and applying the net adjustment gives <<8+-1=7>>7 letters."
+  },
+  {
+    "id": "K09-024",
+    "method": "",
+    "reason": "Не найден содержательно другой метод без искусственного изменения порядка тех же вычитаний и деления.",
+    "solution": ""
+  },
+  {
+    "id": "K09-025",
+    "method": "",
+    "reason": "Найден только эквивалентный порядок двух вычитаний; его не считаем другим методом.",
+    "solution": ""
+  },
+  {
+    "id": "K09-026",
+    "method": "Число попаданий с последующим дополнением до всех мячей",
+    "solution": "In the first group Ralph hits <<100*0.4=40>>40 balls. In the second group he hits <<75/3=25>>25 balls. Total hits are <<40+25=65>>65, so the number missed is <<175-65=110>>110 balls."
+  },
+  {
+    "id": "K09-027",
+    "method": "Перевод исходного объёма в миллилитры и доля одна пятая",
+    "solution": "The original seawater volume is <<2*1000=2000>>2000 ml. Twenty percent means one out of <<100/20=5>>5 equal parts. Salt therefore occupies <<2000/5=400>>400 ml."
+  },
+  {
+    "id": "K09-051",
+    "method": "Сначала общее число работ, затем распределение по месяцам",
+    "solution": "Each baseball month costs the proceeds of <<100/10=10>>10 chores. Four baseball months require <<10*4=40>>40 chores overall. The off-season lasts <<12-4=8>>8 months, so the required average is <<40/8=5>>5 chores per month."
+  },
+  {
+    "id": "K09-058",
+    "method": "Сохранённые доли масла вместо вычитания каждого расхода",
+    "solution": "The first two cookie types use fractions <<1/2=0.5>>0.5 and <<1/5=0.2>>0.2 of the original butter. Together this is <<0.5+0.2=0.7>>0.7, leaving fraction <<1-0.7=0.3>>0.3. That is <<10*0.3=3>>3 kg. Sugar cookies use one of three equal parts, leaving two parts: their combined weight is <<3*2=6>>6 divided by three, or <<6/3=2>>2 kg."
+  },
+  {
+    "id": "K09-060",
+    "method": "Сокращение одинаковых поступления и передачи",
+    "solution": "The 15 coins collected in the first hour exactly offset the 15 coins given away. Thus only the two hours of 35 coins each and the fourth hour's 50 coins contribute to the final balance. The middle two hours contribute <<35*2=70>>70 coins, and the final balance is <<70+50=120>>120 coins."
+  },
+  {
+    "id": "K09-062",
+    "method": "Баланс долей набранного веса",
+    "solution": "Berries supply fraction <<1/5=0.2>>0.2 of the required gain. Acorns supply twice that, <<0.2*2=0.4>>0.4. Together they supply <<0.2+0.4=0.6>>0.6, leaving fraction <<1-0.6=0.4>>0.4. Salmon and small animals split that remainder equally, so small animals supply <<0.4/2=0.2>>0.2 of the goal, or <<1000*0.2=200>>200 pounds."
+  },
+  {
+    "id": "K09-064",
+    "method": "Общая трёхдневная цель минус уже выполненное",
+    "solution": "By the end of Wednesday the cumulative target is <<30*3=90>>90 situps. Monday and Tuesday together contribute <<12+19=31>>31 situps. Wednesday must therefore contribute <<90-31=59>>59 situps."
+  },
+  {
+    "id": "K09-082",
+    "method": "Цена всех таблеток по нижнему тарифу плюс надбавка",
+    "solution": "Over the treatment Henry takes <<9*14=126>>126 pills. Pricing all of them at the cheap rate gives <<126*1.5=189>>189 dollars. Each day <<9-4=5>>5 pills carry the extra $5.50 charge, making <<5*14=70>>70 such pills overall. The extra cost is <<70*5.5=385>>385 dollars. The full treatment cost is <<189+385=574>>574 dollars."
+  },
+  {
+    "id": "K09-083",
+    "method": "Пошаговое построение последовательности по неделям",
+    "solution": "Start from three objects before the five weeks of practice. After the first week she can juggle <<3+2=5>>5 objects. The next weeks bring <<5+2=7>>7, <<7+2=9>>9, <<9+2=11>>11, and finally <<11+2=13>>13 objects."
+  },
+  {
+    "id": "K09-084",
+    "method": "Проверка вместимости соседних целых вариантов",
+    "solution": "The two beds accommodate <<2*2=4>>4 students per room, in addition to the one sofa place. With five rooms, beds fit <<5*4=20>>20 students, and sofas bring capacity to <<20+5=25>>25, which is too few. With six rooms, beds fit <<6*4=24>>24 students, and sofas bring capacity to <<24+6=30>>30. Fewer rooms cannot hold more students, so six rooms are the minimum."
+  },
+  {
+    "id": "K09-085",
+    "method": "Отношение скрытых рыб к видимым без поиска общего числа",
+    "solution": "The hidden percentage is <<100-25=75>>75 percent. Relative to the visible 25 percent, the hidden group is <<75/25=3>>3 times as large. Therefore <<15*3=45>>45 goldfish are below the surface."
+  },
+  {
+    "id": "K09-086",
+    "method": "Масштабирование полной стоимости прежнего фильма",
+    "solution": "The old movie lasted <<2*60=120>>120 minutes and cost <<120*50=6000>>6000 dollars. For the new movie the cost per minute doubles, taking the comparable cost to <<6000*2=12000>>12000 dollars. Its duration multiplier is <<1+0.6=1.6>>1.6, so its total filming cost is <<12000*1.6=19200>>19200 dollars."
+  },
+  {
+    "id": "K09-087",
+    "method": "Общий запас животных минус общий улов",
+    "solution": "Initially there are <<100+50=150>>150 animals. Each fox catches <<4+2=6>>6 animals per week, and three foxes over three weeks make <<3*3=9>>9 fox-weeks. The total catch is <<9*6=54>>54 animals, leaving <<150-54=96>>96 animals."
+  },
+  {
+    "id": "K09-088",
+    "method": "Шесть базовых комплектов монет и дополнительные монеты",
+    "solution": "Make six bundles, each containing one nickel, one quarter, and one dime. A nickel and quarter total <<5+25=30>>30 cents; adding the dime gives <<30+10=40>>40 cents per bundle. Six bundles are worth <<6*40=240>>240 cents. There are two extra quarters, worth <<2*25=50>>50 cents. The extra dime count is <<2+4=6>>6, worth <<6*10=60>>60 cents. Adding the extras gives <<240+50=290>>290 and then <<290+60=350>>350 cents."
+  },
+  {
+    "id": "K09-089",
+    "method": "Разность долей вместо разности численностей",
+    "solution": "The non-driving fraction is <<1-0.6=0.4>>0.4. Half of that uses public transportation, giving fraction <<0.4/2=0.2>>0.2. The difference between driving and public-transport fractions is <<0.6-0.2=0.4>>0.4. Applied to the workforce, that difference is <<200*0.4=80>>80 employees."
+  },
+  {
+    "id": "K09-090",
+    "method": "Сначала оставшаяся длина, затем число секций",
+    "solution": "Giving away one quarter leaves fraction <<1-0.25=0.75>>0.75 of the cable. Keeping half of that on hand retains fraction <<0.75/2=0.375>>0.375 of the original length. That is <<1000*0.375=375>>375 feet. Dividing by the section length gives <<375/25=15>>15 sections on hand."
+  },
+  {
+    "id": "K09-091",
+    "method": "Среднее коэффициентов времени",
+    "solution": "Use Emery's reading time as one unit. Serena takes five such units, so the two times total <<1+5=6>>6 units. Their mean is <<6/2=3>>3 units. At 20 days per unit, the mean time is <<20*3=60>>60 days."
+  },
+  {
+    "id": "K09-092",
+    "method": "Одинаковая ежедневная выручка плюс выходная надбавка",
+    "solution": "Use a four-week month. It contains <<4*7=28>>28 days. Charging the base $600 revenue to every day gives <<28*600=16800>>16800 dollars. There are <<4*2=8>>8 weekend days, each adding another $600 because weekend revenue is doubled. This adds <<8*600=4800>>4800 dollars, for a total of <<16800+4800=21600>>21600 dollars."
+  },
+  {
+    "id": "K09-093",
+    "method": "Прямое отношение полного количества к исходному",
+    "solution": "An amount exceeding Kristoff's by 25 copies of his collection contains <<25+1=26>>26 copies in total. With 85 stickers per copy, Riku has <<85*26=2210>>2210 stickers."
+  },
+  {
+    "id": "K09-094",
+    "method": "Объединённый коэффициент зарплаты и повышения",
+    "solution": "Treat '10 times more' as ten additional Fred-sized salaries, so Mike's original multiplier is <<10+1=11>>11. The raise multiplier is <<1+0.4=1.4>>1.4. Combined, these give <<11*1.4=15.4>>15.4 times Fred's original salary. Mike's new salary is <<1000*15.4=15400>>15400 dollars."
+  },
+  {
+    "id": "K09-095",
+    "method": "Максимальный результат минус потери от одной ошибки",
+    "solution": "A perfect round earns <<5*2=10>>10 answer points and <<10+4=14>>14 points including the bonus. Five perfect rounds would earn <<14*5=70>>70 points. Missing one question loses two answer points and that round's four-point bonus, a loss of <<2+4=6>>6 points. The resulting score is <<70-6=64>>64 points."
+  },
+  {
+    "id": "K09-096",
+    "method": "Почасовой баланс выпуска",
+    "solution": "Use constant hourly production rates. Sam makes <<60/10=6>>6 widgets per hour. The stated joint rate for Sam and Jack is <<60/15=4>>4 fifteen-minute periods per hour, producing <<4*2=8>>8 widgets per hour together. Jack therefore adds <<8-6=2>>2 widgets per hour. Sam's six hours produce <<6*6=36>>36 widgets and Jack's four hours add <<2*4=8>>8 widgets. Together they produce <<36+8=44>>44, leaving <<68-44=24>>24 widgets for Tony. In eight hours Tony makes <<24/8=3>>3 per hour, taking <<60/3=20>>20 minutes per widget."
+  },
+  {
+    "id": "K09-097",
+    "method": "Чистая прибыль в долях сборов первого уикенда",
+    "solution": "Measure all money in units of the opening weekend's $120 million. The company's share of lifetime receipts is <<3.5*0.6=2.1>>2.1 such units. Production cost is <<60000000/120000000=0.5>>0.5 of a unit. The net profit factor is <<2.1-0.5=1.6>>1.6, so profit is <<120000000*1.6=192000000>>192000000 dollars."
+  },
+  {
+    "id": "K09-098",
+    "method": "Годовой урожай исходного участка с масштабированием площади",
+    "solution": "Count the full year's hay production. The original five acres produce <<560*12=6720>>6720 bales annually. The added acreage is <<7/5=1.4>>1.4 times the original acreage, so the full acreage multiplier is <<1+1.4=2.4>>2.4. Annual harvest is <<6720*2.4=16128>>16128 bales. September through December include two 30-day and two 31-day months: <<30*2=60>>60 days plus <<31*2=62>>62 days, totaling <<60+62=122>>122 days. The horses eat <<9*3=27>>27 bales daily and <<27*122=3294>>3294 bales over that period. The remainder is <<16128-3294=12834>>12834 bales."
+  },
+  {
+    "id": "K09-099",
+    "method": "Будущее соотношение возрастов вместо расчёта текущих",
+    "solution": "Let M be Milford's age in three years. His current age is M minus three. Eustace's age in three years is twice that current age, plus three; it is therefore three less than twice M. Since Eustace will be 39, twice Milford's future age is <<39+3=42>>42. Milford's future age is <<42/2=21>>21 years."
+  },
+  {
+    "id": "K09-100",
+    "method": "Распределение сохраняемой доли по начальному запасу и утреннему расходу",
+    "solution": "After evening cooking, three quarters of the rice remaining after morning are retained. Apply this fraction separately to the initial stock and the morning usage. Three quarters of the initial stock is <<10*0.75=7.5>>7.5 kg. Three quarters of the morning's 0.9 kg is <<0.9*0.75=0.675>>0.675 kg. Subtracting gives <<7.5-0.675=6.825>>6.825 kg left, or <<6.825*1000=6825>>6825 grams."
+  },
+  {
+    "id": "K09-101",
+    "method": "Общее число письменных принадлежностей вместо отдельных остатков",
+    "solution": "There are initially <<60*2=120>>120 writing tools. Each friend receives <<8+6=14>>14 tools, and all seven friends receive <<14*7=98>>98 tools. Catherine keeps <<120-98=22>>22 tools altogether."
+  }
+]

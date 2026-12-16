@@ -25,6 +25,7 @@ ollama pull bge-m3:latest
 | `run_llm_evaluator.py` | Оценивает исходный срез через LLM и создаёт `audit/scorer.jsonl`. Сохраняет каждый результат, может продолжить прерванный запуск. |
 | `break_predictions.py` | Создаёт два изменённых среза для зондов. Получает и кеширует эмбеддинги в `selected_tasks.csv`. |
 | `compute_metrics.py` | Без запросов к LLM считает согласие Mark и Misha (код из блокнота) и согласие пяти оценщиков с людьми: долю совпадений, FPR, FNR с интервалами Уилсона. Пишет `results/verdicts.csv` и `results/metrics.csv`. |
+| `prepare_alternative_probe.py` | Из подготовленных в Codex черновиков `audit/alternative_solution_drafts.json` собирает `audit/alternative_solutions.csv` для всех 52 задач. Проверяет арифметику отдельных шагов, финальную строку копирует из GT. |
 | `check_exact_match_robustness.py` | Проверяет оба зонда через Exact Match, LLM и три оценщика по выражениям, считает две метрики и добавляет недостающие строки в `audit/probe_results.csv`. |
 
 ## Данные
@@ -89,6 +90,13 @@ ID имеют вид `K09-027`, где О27 означает 27-ю запись 
 `python src/check_exact_match_robustness.py` (для LLM нужны сохранённые кеши или Ollama).
 
 ## Зонды
+
+Новый второй зонд — альтернативные методы решения. В `audit/alternative_solutions.csv`
+сохранены 52 строки: 47 черновиков и 5 записей `no_alternative_found` для последующей
+фильтрации. Поле `manual_review` заполняется после проверки. Промпт и порядок
+подготовки описаны в `audit/alternative_solutions_protocol.md`.
+Старый зонд с подменой хода решения и его файлы сохраняются отдельно;
+`check_exact_match_robustness.py` пока проверяет именно старые два зонда.
 
 Константа `BROKEN_FRACTION = 0.5` в `break_predictions.py` задаёт долю
 изменяемых примеров. Берутся первые `int(число_примеров * доля)` записей:
