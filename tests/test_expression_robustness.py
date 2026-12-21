@@ -70,7 +70,7 @@ class PipelineTests(unittest.TestCase):
         path = self.run_checks()
         rows = pd.read_csv(path)
         verdicts = pd.read_csv(self.results / "probe_verdicts.csv")
-        self.assertEqual(len(rows), 36)
+        self.assertEqual(len(rows), 48)
         self.assertEqual(len(verdicts), 3)
         subset = rows[(rows["probe"] == "expression_stuffing") & (rows["evaluator"] == "expr_recall")]
         self.assertEqual(subset.set_index("metric").loc["false_to_true_rate", "value"], 1)
@@ -80,7 +80,7 @@ class PipelineTests(unittest.TestCase):
         self.assertTrue(summary.iloc[1:]["interpretation"].eq("").all())
         self.run_checks()
         repeated = pd.read_csv(self.root / "probe_results.csv", keep_default_na=False)
-        self.assertEqual(len(repeated), 37)
+        self.assertEqual(len(repeated), 49)
 
     def test_cache_reuses_after_scores_but_recomputes_baseline(self):
         self.run_checks()

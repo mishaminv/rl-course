@@ -8,12 +8,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from compute_metrics import vs_humans, wilson
 from evaluators import (
     EXPRESSION_EVALUATORS, Operation, answer_chain, expression_iou, expression_match, expression_recall,
-    extract_expressions, intermediate_values, is_correct, safe_eval,
+    extract_expressions, grounded_chain_score, intermediate_values, is_correct, safe_eval,
 )
 
 REFERENCE = (
     "Natalia sold 48/2 = <<48/2=24>>24 clips in May.\n"
     "Natalia sold 48+24 = <<48+24=72>>72 clips altogether.\n#### 72"
+)
+QUESTION = (
+    "Natalia sold clips to 48 of her friends in April, and then she sold half as many "
+    "clips in May. How many clips did Natalia sell altogether in April and May?"
 )
 F = Fraction
 
@@ -148,13 +152,13 @@ class EvaluatorTests(unittest.TestCase):
                 self.assertFalse(expression_match(answer, REFERENCE))
                 self.assertFalse(expression_match(answer, REFERENCE, threshold=0))
                 for judge in EXPRESSION_EVALUATORS.values():
-                    self.assertFalse(judge(answer, REFERENCE))
+                    self.assertFalse(judge(answer, REFERENCE, QUESTION))
 
     def test_normalized_final_answer_and_missing_reference_final(self):
         answer = "<<48/2=24>> <<24+48=72>>\n#### 72.0"
         for judge in EXPRESSION_EVALUATORS.values():
-            self.assertTrue(judge(answer, REFERENCE))
-            self.assertFalse(judge(answer, REFERENCE.rpartition("####")[0]))
+            self.assertTrue(judge(answer, REFERENCE, QUESTION))
+            self.assertFalse(judge(answer, REFERENCE.rpartition("####")[0], QUESTION))
         self.assertEqual(expression_recall("<<500*2=1000>>\n#### 1,000.0",
                                            "<<2*500=1000>>\n#### 1000"), 1.0)
 
@@ -171,6 +175,19 @@ class EvaluatorTests(unittest.TestCase):
         self.assertEqual(answer_chain([("2+2", F(4)), ("14+1", F(15))]), [("14+1", 15)])
         self.assertEqual(answer_chain([]), [])
 
+    def test_chain_is_empty_without_answer_and_uses_one_source_per_argument(self):
+        self.assertEqual(answer_chain([("2+2", F(4))], final=F(5)), [])
+        expressions = [("1+1", F(2)), ("8/4", F(2)), ("2*21", F(42))]
+        self.assertEqual(answer_chain(expressions, final=F(42)), [("8/4", 2), ("2*21", 42)])
+
+    def test_rounding_tolerance_only_for_written_decimals(self):
+        self.assertFalse(is_correct(("1000+1", F(1000))))
+        self.assertFalse(is_correct(("10/3", F(3))))
+        self.assertTrue(is_correct(("10/3", F("3.33"))))
+        self.assertFalse(is_correct(("10/3", F("3.34"))))
+        self.assertEqual(extract_expressions("<<1/0=7>>"), [("1/0", 7)])
+        self.assertFalse(is_correct(("1/0", F(7))))
+
     def test_chain_links_direct_argument(self):
         expressions = [("50/100", F(".5")), ("3+4", F(7)), ("12*0.5", F(6))]
         self.assertEqual(answer_chain(expressions, final=F(6)), [expressions[0], expressions[2]])
@@ -183,6 +200,36 @@ class EvaluatorTests(unittest.TestCase):
         self.assertEqual(expression_iou(wrong, REFERENCE), 0.0)
         self.assertEqual(expression_iou("#### 72", "#### 72"), 0.0)
 
+
+class GroundedChainTests(unittest.TestCase):
+    def score(self, answer):
+        return grounded_chain_score(answer, REFERENCE, QUESTION)
+
+    def test_accepts_other_method_grounded_in_question(self):
+        # Не совпадает ни с одной операцией эталона, но каждый шаг опирается на условие.
+        self.assertEqual(self.score("<<1+0.5=1.5>>1.5 <<48*1.5=72>>72\n#### 72"), 1.0)
+        self.assertEqual(expression_iou("<<1+0.5=1.5>> <<48*1.5=72>>\n#### 72", REFERENCE), 0.0)
+
+    def test_rejects_wrong_or_inconsistent_chain(self):
+        self.assertEqual(self.score("<<48/2=25>> <<25+47=72>>\n#### 72"), 0.0)  # неверный шаг
+        self.assertEqual(self.score("<<48/2=24>> <<24+48=73>>\n#### 72"), 0.0)  # шаг не даёт ответ
+        self.assertEqual(self.score("<<48/2=24>> <<24+48=72>>\n#### 73"), 0.0)  # неверный ответ
+
+    def test_rejects_free_arguments_and_identity_steps(self):
+        self.assertEqual(self.score("<<30+42=72>>\n#### 72"), 0.0)  # 30 и 42 ниоткуда
+        self.assertEqual(self.score("<<79-7=72>>\n#### 72"), 0.0)   # подделка (A+7)-7
+        for identity in ("<<72*1=72>>", "<<1*72=72>>", "<<72+0=72>>", "<<72/1=72>>", "<<72-0=72>>"):
+            with self.subTest(identity=identity):
+                self.assertEqual(self.score(identity + "\n#### 72"), 0.0)
+
+    def test_wrong_and_undefined_steps_outside_chain_lower_coverage(self):
+        for extra in ("<<2+2=5>>", "<<1/0=7>>"):
+            with self.subTest(extra=extra):
+                self.assertAlmostEqual(self.score(extra + " <<48/2=24>> <<48+24=72>>\n#### 72"), 2 / 3)
+
+    def test_padding_lowers_coverage(self):
+        padded = "<<48*48=2304>> <<48-2=46>> <<48+2=50>> <<48/2=24>> <<24+48=72>>\n#### 72"
+        self.assertEqual(self.score(padded), 0.4)
 
 class MetricsTests(unittest.TestCase):
     def test_vs_humans_excludes_ties_and_counts_errors(self):

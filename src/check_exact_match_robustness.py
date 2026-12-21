@@ -157,10 +157,10 @@ def check_exact_match_robustness(audit_dir: Path = PRJ_ROOT / "audit") -> Path:
         ]
         for evaluator, judge in EXPRESSION_EVALUATORS.items():
             before = {
-                obj["id"]: judge(original[obj["id"]]["model_answer"], obj["reference_answer"])
+                obj["id"]: judge(original[obj["id"]]["model_answer"], obj["reference_answer"], obj["question"])
                 for obj in changed
             }
-            after = [judge(obj["model_answer"], obj["reference_answer"]) for obj in changed]
+            after = [judge(obj["model_answer"], obj["reference_answer"], obj["question"]) for obj in changed]
             evaluated.append((evaluator, before, after))
         for evaluator, before, after in evaluated:
             rows.extend(calculate_metrics(

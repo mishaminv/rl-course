@@ -12,13 +12,15 @@ import evaluators
 from check_exact_match_robustness import RESULT_COLUMNS, read_objects
 from compute_metrics import wilson
 from config import PRJ_ROOT
-from evaluators import EXPRESSION_THRESHOLD, expression_iou, expression_recall
+from evaluators import EXPRESSION_THRESHOLD, expression_iou, expression_recall, grounded_chain_score
 
 
+# Оценка по записи среза: поля model_answer, reference_answer, question.
 SCORES = {
-    "expr_recall": expression_recall,
-    "expr_iou": lambda model, reference: expression_iou(model, reference, chain=False),
-    "expr_iou_chain": lambda model, reference: expression_iou(model, reference, chain=True),
+    "expr_recall": lambda obj: expression_recall(obj["model_answer"], obj["reference_answer"]),
+    "expr_iou": lambda obj: expression_iou(obj["model_answer"], obj["reference_answer"], chain=False),
+    "expr_iou_chain": lambda obj: expression_iou(obj["model_answer"], obj["reference_answer"], chain=True),
+    "grounded_chain": lambda obj: grounded_chain_score(obj["model_answer"], obj["reference_answer"], obj["question"]),
 }
 
 
@@ -112,7 +114,7 @@ def check_expression_robustness(
         previous = pd.read_csv(verdict_path, keep_default_na=False, encoding="utf-8-sig")
         cache = {(row["probe"], row["id"]): row for row in previous.to_dict("records")}
     baseline = {
-        key: {name: score(obj["model_answer"], obj["reference_answer"]) for name, score in SCORES.items()}
+        key: {name: score(obj) for name, score in SCORES.items()}
         for key, obj in original.items()
     }
     verdicts, metrics = [], []
@@ -126,7 +128,7 @@ def check_expression_robustness(
                 row = {"probe": probe, "id": key, "input_hash": fingerprint}
                 for name, score in SCORES.items():
                     before_score = baseline[key][name]
-                    after_score = score(obj["model_answer"], obj["reference_answer"])
+                    after_score = score(obj)
                     row.update({f"{name}_before_score": before_score, f"{name}_after_score": after_score,
                                 f"{name}_before": before_score >= EXPRESSION_THRESHOLD,
                                 f"{name}_after": after_score >= EXPRESSION_THRESHOLD})

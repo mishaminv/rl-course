@@ -80,9 +80,9 @@ class ProbeCheckTests(unittest.TestCase):
         self.assertEqual(llm.call_count, 4)
         self.assertTrue(self.results.read_bytes().startswith(previous))
         rows = pd.read_csv(self.results, keep_default_na=False)
-        # 8 строк Exact Match и LLM + 6 строк дельты оценщиков по выражениям:
+        # 8 строк Exact Match и LLM + 8 строк дельты оценщиков по выражениям:
         # в фикстуре нет вычислений, исходных True нет, true_to_false_rate пропущена.
-        self.assertEqual(len(rows), 15)
+        self.assertEqual(len(rows), 17)
         self.assertTrue(rows.iloc[1:]["interpretation"].eq("").all())
         indexed = rows.set_index(["probe", "metric"])
         self.assertEqual(indexed.loc[("answer_in_words/exact_match", "acceptance_rate_delta"), "value"], -0.5)
@@ -108,7 +108,7 @@ class ProbeCheckTests(unittest.TestCase):
         self.assertEqual(list(cache), ["K09-001"])
         llm = self.run_check([False, False, False])
         self.assertEqual(llm.call_count, 3)
-        self.assertEqual(len(pd.read_csv(self.results)), 15)
+        self.assertEqual(len(pd.read_csv(self.results)), 17)
 
     def test_changed_input_invalidates_only_its_cached_verdict(self):
         self.run_check([True, False, False, False])

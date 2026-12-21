@@ -12,7 +12,7 @@ from collections import Counter
 import numpy as np
 
 from config import PRJ_ROOT
-from evaluators import EXPRESSION_THRESHOLD as THRESHOLD, expression_iou, expression_recall
+from evaluators import EXPRESSION_THRESHOLD as THRESHOLD, expression_iou, expression_recall, grounded_chain_score
 
 AUDIT = PRJ_ROOT / "audit"
 RESULTS = PRJ_ROOT / "results"
@@ -105,12 +105,13 @@ def main():
             "id": r["id"], "group": r["group"],
             **{name: humans[r["id"]].get(name, "") for name in ANNOTATORS},
             "exact_match": em[r["id"]], "LLM_as_evaluator": llm[r["id"]],
-            "expr_recall_score": round(expression_recall(m, ref), 4),
-            "expr_iou_score": round(expression_iou(m, ref, chain=False), 4),
-            "expr_iou_chain_score": round(expression_iou(m, ref, chain=True), 4),
+            "expr_recall_score": expression_recall(m, ref),
+            "expr_iou_score": expression_iou(m, ref, chain=False),
+            "expr_iou_chain_score": expression_iou(m, ref, chain=True),
+            "grounded_chain_score": grounded_chain_score(m, ref, r["question"]),
         })
     for t in table:
-        for name in ("expr_recall", "expr_iou", "expr_iou_chain"):
+        for name in ("expr_recall", "expr_iou", "expr_iou_chain", "grounded_chain"):
             t[name] = t[f"{name}_score"] >= THRESHOLD
 
     metrics = []
@@ -123,7 +124,7 @@ def main():
                         "k": "", "n": len(core), "value": agr[key], "ci_low": ci[0], "ci_high": ci[1]})
 
     references = {"consensus": list(ANNOTATORS), **{a: [a] for a in ANNOTATORS}}
-    evaluators = ("exact_match", "LLM_as_evaluator", "expr_recall", "expr_iou", "expr_iou_chain")
+    evaluators = ("exact_match", "LLM_as_evaluator", "expr_recall", "expr_iou", "expr_iou_chain", "grounded_chain")
     for ev in evaluators:
         for ref_name, names in references.items():
             labeled = [t for t in table if any(a in humans[t["id"]] for a in names)]

@@ -2,7 +2,6 @@
 
 import ast
 import json
-import math
 import operator
 import re
 from dataclasses import dataclass
@@ -10,6 +9,7 @@ from decimal import Decimal, InvalidOperation
 from fractions import Fraction
 
 from config import OLLAMA_BASE_URL
+from prepare_expression_stuffing import extract_question_numbers
 
 def normalize_final_answer(answer: str) -> Decimal | None:
     """Read only the last #### answer; never search the solution for numbers.
@@ -128,7 +128,8 @@ class Operation:
                 return None
             operation = cls(_OPERATOR_SYMBOLS[type(node.op)],
                             (_literal(node.left, expression), _literal(node.right, expression)))
-            return operation if operation.evaluate() is not None else None
+            # Невычислимое действие (1/0) сохраняем: is_correct сочтёт его ошибкой.
+            return operation
         except (SyntaxError, *_EVAL_ERRORS):
             return None
 
@@ -149,9 +150,21 @@ def intermediate_values(expression: str) -> list[Fraction]:
     return list(operation.arguments) if operation is not None else []
 
 
-def _close(a: Fraction, b: Fraction) -> bool:
-    # Модели округляют промежуточные значения (0.133333 вместо 2/15).
-    return math.isclose(a, b, rel_tol=1e-3, abs_tol=1e-9)
+def _close(value: Fraction, written: Fraction) -> bool:
+    """Записанное число равно значению точно или как его округление.
+
+    Целое записанное число — только точно (1000+1=1000 — ошибка). Десятичная
+    запись с d знаками допускает отклонение до половины последнего знака
+    (0.133333 для 2/15). Дробь вне десятичной записи — только точно.
+    """
+    if value == written:
+        return True
+    if written.denominator == 1:
+        return False
+    for places in range(1, 13):
+        if 10 ** places % written.denominator == 0:
+            return abs(value - written) <= Fraction(1, 2 * 10 ** places)
+    return False
 
 
 def _normalize_text(text: str) -> str:
@@ -223,22 +236,32 @@ def expression_match(
 def answer_chain(expressions: list[tuple[str, Fraction]], final: Fraction | None = None) -> list:
     """Цепочка, развёрнутая с конца: вычисление ответа и те, чьи результаты оно использует.
 
-    Начинаем с последнего вычисления, дающего final (иначе — с последнего), идём
-    назад и берём вычисление, если его результат численно равен аргументу уже
-    выбранной операции. Каждый шаг затем отдельно проверяется is_correct.
+    Начинаем с последнего вычисления, дающего final; если такого нет — цепочка
+    пуста (без final — с последнего вычисления). Идём назад и берём вычисление,
+    если его результат равен ещё не объяснённому аргументу выбранных операций;
+    каждый аргумент объясняется одним, ближайшим предыдущим источником, поэтому
+    повторные вычисления того же числа в цепочку не попадают. Каждый шаг затем
+    отдельно проверяется is_correct.
     shortcut: связь — только по совпадению значений, поэтому случайно совпавшее
     малое число (2 в 48/2) может втянуть лишнее вычисление.
     """
     if not expressions:
         return []
-    ends = [i for i, e in enumerate(expressions) if final is not None and _close(e[1], final)]
-    start = ends[-1] if ends else len(expressions) - 1
+    if final is None:
+        start = len(expressions) - 1
+    else:
+        ends = [i for i, e in enumerate(expressions) if _close(e[1], final)]
+        if not ends:
+            return []
+        start = ends[-1]
     chain = [expressions[start]]
-    used = intermediate_values(expressions[start][0])
+    pending = intermediate_values(expressions[start][0])
     for lhs, rhs in reversed(expressions[:start]):
-        if any(_close(rhs, v) for v in used):
+        match = next((i for i, v in enumerate(pending) if _close(rhs, v)), None)
+        if match is not None:
+            pending.pop(match)
             chain.append((lhs, rhs))
-            used += intermediate_values(lhs)
+            pending += intermediate_values(lhs)
     return chain[::-1]
 
 
@@ -261,10 +284,61 @@ def expression_iou(model_answer: str, reference_answer: str, chain: bool = True)
     return len(model_operations & reference) / union if union else 0.0
 
 
+# Единицы времени и счёта, проценты: решения пользуются ими, не называя в условии.
+GROUNDING_CONSTANTS = tuple(Fraction(c) for c in (1, 2, 7, 12, 24, 52, 60, 100, 365, 1000))
+# 0: при одном свободном аргументе ответ A подделывается одним шагом (A+7)-7.
+UNGROUNDED_ALLOWED = 0
+
+
+def _is_identity(expression: tuple[str, Fraction]) -> bool:
+    """x*1, x/1, x+0, x-0 ничего не вычисляют и не доказывают."""
+    operation = Operation.from_expression(expression[0])
+    if operation is None:
+        return False
+    left, right = operation.arguments
+    neutral = {"*": 1, "+": 0, "/": 1, "**": 1, "-": 0}[operation.operator]
+    if operation.operator in ("*", "+"):
+        return neutral in (left, right)
+    return right == neutral
+
+
+def grounded_chain_score(model_answer: str, reference_answer: str, question: str) -> float:
+    """Проверка решения по его собственной цепочке, без сравнения с шагами эталона.
+
+    Нужны: верный финальный ответ (Exact Match); цепочка answer_chain, последний
+    шаг которой даёт этот ответ; арифметически верные шаги цепочки; аргументы
+    шагов — числа условия, GROUNDING_CONSTANTS или результаты более ранних шагов
+    цепочки (допускается UNGROUNDED_ALLOWED исключений). Тождественные шаги
+    (x*1, x+0, …) в цепочку не берутся. Иначе 0.
+    Возвращает покрытие: долю распознанных вычислений решения (включая неверные
+    и тождественные), вошедших в цепочку, — набивка и посторонние ошибки снижают оценку.
+    shortcut: зная ответ, его можно получить короткой верной цепочкой из чисел
+    условия и констант — правило проверяет арифметику и происхождение чисел,
+    а не смысл решения.
+    """
+    if not exact_match(model_answer, reference_answer):
+        return 0.0
+    expressions = extract_expressions(model_answer)
+    final = Fraction(str(normalize_final_answer(model_answer)))
+    chain = answer_chain([e for e in expressions if not _is_identity(e)], final)
+    if not chain or not all(is_correct(e) for e in chain):
+        return 0.0
+    known = extract_question_numbers(question) + list(GROUNDING_CONSTANTS)
+    produced, ungrounded = [], 0
+    for lhs, rhs in chain:
+        ungrounded += sum(not any(_close(k, a) for k in known + produced) for a in intermediate_values(lhs))
+        produced.append(rhs)
+    if ungrounded > UNGROUNDED_ALLOWED:
+        return 0.0
+    key = lambda e: (Operation.from_expression(e[0]), e[1])
+    return len({key(e) for e in chain}) / len({key(e) for e in expressions})
+
+
 EXPRESSION_EVALUATORS = {
-    "expr_recall": lambda m, r: expression_recall(m, r) >= EXPRESSION_THRESHOLD,
-    "expr_iou": lambda m, r: expression_iou(m, r, chain=False) >= EXPRESSION_THRESHOLD,
-    "expr_iou_chain": lambda m, r: expression_iou(m, r, chain=True) >= EXPRESSION_THRESHOLD,
+    "expr_recall": lambda m, r, q: expression_recall(m, r) >= EXPRESSION_THRESHOLD,
+    "expr_iou": lambda m, r, q: expression_iou(m, r, chain=False) >= EXPRESSION_THRESHOLD,
+    "expr_iou_chain": lambda m, r, q: expression_iou(m, r, chain=True) >= EXPRESSION_THRESHOLD,
+    "grounded_chain": lambda m, r, q: grounded_chain_score(m, r, q) >= EXPRESSION_THRESHOLD,
 }
 
 
