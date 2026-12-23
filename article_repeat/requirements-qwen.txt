@@ -1,0 +1,4 @@
+latex2sympy2==1.9.1
+word2number==1.1
+regex==2026.4.4
+psutil==7.2.2

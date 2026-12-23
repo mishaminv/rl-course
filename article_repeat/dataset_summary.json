@@ -1,0 +1,34 @@
+{
+  "slice_n": 52,
+  "annotation_rows": 56,
+  "annotators": 2,
+  "annotated_ids": 36,
+  "two_annotator_ids": 20,
+  "strict_pair_n": 17,
+  "strict_pair_agreements": 15,
+  "strict_pair_agreement_ci95": [
+    0.6566364940511412,
+    0.9671202262362074
+  ],
+  "strict_consensus_n": 28,
+  "core_strict_n": 15,
+  "doubt_mapped_consensus_n": 33,
+  "unannotated_ids": [
+    "K09-015",
+    "K09-019",
+    "K09-022",
+    "K09-025",
+    "K09-026",
+    "K09-027",
+    "K09-086",
+    "K09-087",
+    "K09-088",
+    "K09-089",
+    "K09-090",
+    "K09-092",
+    "K09-094",
+    "K09-095",
+    "K09-099",
+    "K09-101"
+  ]
+}

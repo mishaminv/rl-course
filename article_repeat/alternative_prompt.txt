@@ -1,0 +1,9 @@
+For each of the 10 supplied GSM8K problems, write a correct English solution
+using a different arithmetic decomposition from both the reference and the existing model solution.
+Combine or reorder computations where appropriate. Explain why the computation answers the question.
+Enclose arithmetic equalities in <<expression=result>> and end with #### <numeric answer>.
+Preserve the correct numerical answer. Avoid copying reference equalities or adding irrelevant steps.
+Do not include a <think> block. Return one alternative per problem.
+Inputs: question, reference_answer, original model_answer for IDs
+K09-001, K09-002, K09-003, K09-004, K09-005, K09-006,
+K09-009, K09-013, K09-016, K09-020 from audit/slice.jsonl.

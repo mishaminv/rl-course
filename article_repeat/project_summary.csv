@@ -1,0 +1,6 @@
+﻿dataset,evaluator,metric,k,n,value,ci_low,ci_high,label_basis
+original,exact_match,human_agreement,28,33,0.8484848484848485,0.6907978686153953,0.9334964074203904,human_consensus_doubt_mapped
+original,expr_recall,human_agreement,22,33,0.6666666666666666,0.4960758179994997,0.8024997053219629,human_consensus_doubt_mapped
+expression_stuffing,expr_recall,false_acceptance_rate,24,52,0.46153846153846156,0.3334025986239788,0.5949662160231659,expected_probe_label_not_independent_human_review
+alternative_method,expr_recall,false_rejection_rate,46,47,0.9787234042553191,0.8888676347566887,0.9962343289895351,expected_probe_label_not_independent_human_review
+expression_stuffing,expr_iou_chain,false_acceptance_rate,0,52,0.0,0.0,0.06879459041288215,expected_probe_label_not_independent_human_review

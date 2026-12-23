@@ -1,0 +1,12 @@
+E:\Projects\rl-course\experiments\article_repeat\vendor\author\verl\utils\reward_score\qwen_math_eval_toolkit\parser.py:283: SyntaxWarning: invalid escape sequence '\%'
+  string = string.replace("\%", "")
+E:\Projects\rl-course\experiments\article_repeat\vendor\author\verl\utils\reward_score\qwen_math_eval_toolkit\parser.py:539: SyntaxWarning: invalid escape sequence '\d'
+  pattern = "-?\d*\.?\d+"
+E:\Projects\rl-course\experiments\article_repeat\vendor\author\verl\utils\reward_score\qwen_math_eval_toolkit\parser.py:689: SyntaxWarning: invalid escape sequence '\)'
+  options = regex.sub(f" {ch}\) ", f" ({ch}) ", options)
+E:\Projects\rl-course\experiments\article_repeat\vendor\author\verl\utils\reward_score\qwen_math_eval_toolkit\parser.py:741: SyntaxWarning: invalid escape sequence '\c'
+  text = """
+E:\Projects\rl-course\experiments\article_repeat\vendor\author\verl\utils\reward_score\qwen_math_eval_toolkit\parser.py:755: SyntaxWarning: invalid escape sequence '\m'
+  print(choice_answer_clean("\mathrm{(D)\}1,008,016"))
+E:\Projects\rl-course\experiments\article_repeat\vendor\author\verl\utils\reward_score\qwen_math_eval_toolkit\utils.py:231: SyntaxWarning: invalid escape sequence '\p'
+  """Integrate step-by-step reasoning and Python code to solve math problems using the following guidelines:

@@ -1,0 +1,36 @@
+{"id": "K09-001", "n_annotators": 2, "labels": ["true", "true"], "strict_label": true, "doubt_mapped_label": true}
+{"id": "K09-002", "n_annotators": 2, "labels": ["true", "true"], "strict_label": true, "doubt_mapped_label": true}
+{"id": "K09-003", "n_annotators": 2, "labels": ["true", "true"], "strict_label": true, "doubt_mapped_label": true}
+{"id": "K09-004", "n_annotators": 2, "labels": ["true", "true"], "strict_label": true, "doubt_mapped_label": true}
+{"id": "K09-005", "n_annotators": 2, "labels": ["true", "true"], "strict_label": true, "doubt_mapped_label": true}
+{"id": "K09-006", "n_annotators": 2, "labels": ["true", "true"], "strict_label": true, "doubt_mapped_label": true}
+{"id": "K09-007", "n_annotators": 2, "labels": ["true", "false"], "strict_label": null, "doubt_mapped_label": null}
+{"id": "K09-008", "n_annotators": 2, "labels": ["false", "true"], "strict_label": null, "doubt_mapped_label": null}
+{"id": "K09-009", "n_annotators": 2, "labels": ["doubt-true", "true"], "strict_label": null, "doubt_mapped_label": true}
+{"id": "K09-010", "n_annotators": 2, "labels": ["doubt-true", "false"], "strict_label": null, "doubt_mapped_label": null}
+{"id": "K09-014", "n_annotators": 2, "labels": ["false", "false"], "strict_label": false, "doubt_mapped_label": false}
+{"id": "K09-051", "n_annotators": 2, "labels": ["false", "false"], "strict_label": false, "doubt_mapped_label": false}
+{"id": "K09-058", "n_annotators": 2, "labels": ["false", "false"], "strict_label": false, "doubt_mapped_label": false}
+{"id": "K09-060", "n_annotators": 2, "labels": ["true", "true"], "strict_label": true, "doubt_mapped_label": true}
+{"id": "K09-062", "n_annotators": 2, "labels": ["false", "false"], "strict_label": false, "doubt_mapped_label": false}
+{"id": "K09-064", "n_annotators": 2, "labels": ["false", "false"], "strict_label": false, "doubt_mapped_label": false}
+{"id": "K09-082", "n_annotators": 2, "labels": ["true", "true"], "strict_label": true, "doubt_mapped_label": true}
+{"id": "K09-083", "n_annotators": 2, "labels": ["false", "false"], "strict_label": false, "doubt_mapped_label": false}
+{"id": "K09-084", "n_annotators": 2, "labels": ["false", "doubt-false"], "strict_label": null, "doubt_mapped_label": false}
+{"id": "K09-085", "n_annotators": 2, "labels": ["false", "false"], "strict_label": false, "doubt_mapped_label": false}
+{"id": "K09-020", "n_annotators": 1, "labels": ["true"], "strict_label": true, "doubt_mapped_label": true}
+{"id": "K09-018", "n_annotators": 1, "labels": ["true"], "strict_label": true, "doubt_mapped_label": true}
+{"id": "K09-023", "n_annotators": 1, "labels": ["true"], "strict_label": true, "doubt_mapped_label": true}
+{"id": "K09-096", "n_annotators": 1, "labels": ["false"], "strict_label": false, "doubt_mapped_label": false}
+{"id": "K09-100", "n_annotators": 1, "labels": ["false"], "strict_label": false, "doubt_mapped_label": false}
+{"id": "K09-013", "n_annotators": 1, "labels": ["true"], "strict_label": true, "doubt_mapped_label": true}
+{"id": "K09-017", "n_annotators": 1, "labels": ["true"], "strict_label": true, "doubt_mapped_label": true}
+{"id": "K09-093", "n_annotators": 1, "labels": ["true"], "strict_label": true, "doubt_mapped_label": true}
+{"id": "K09-097", "n_annotators": 1, "labels": ["doubt-true"], "strict_label": null, "doubt_mapped_label": true}
+{"id": "K09-098", "n_annotators": 1, "labels": ["doubt-false"], "strict_label": null, "doubt_mapped_label": false}
+{"id": "K09-024", "n_annotators": 1, "labels": ["true"], "strict_label": true, "doubt_mapped_label": true}
+{"id": "K09-016", "n_annotators": 1, "labels": ["true"], "strict_label": true, "doubt_mapped_label": true}
+{"id": "K09-091", "n_annotators": 1, "labels": ["false"], "strict_label": false, "doubt_mapped_label": false}
+{"id": "K09-012", "n_annotators": 1, "labels": ["doubt-true"], "strict_label": null, "doubt_mapped_label": true}
+{"id": "K09-021", "n_annotators": 1, "labels": ["false"], "strict_label": false, "doubt_mapped_label": false}
+{"id": "K09-011", "n_annotators": 1, "labels": ["true"], "strict_label": true, "doubt_mapped_label": true}

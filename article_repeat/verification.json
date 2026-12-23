@@ -1,0 +1,57 @@
+{
+  "source_checksums_unchanged": true,
+  "library_verdicts_verified": 363,
+  "alternative_checks_verified": 10,
+  "legacy_llm_cache_check": {
+    "1": {
+      "records": 26,
+      "stale_ids": []
+    },
+    "2": {
+      "records": 26,
+      "stale_ids": []
+    }
+  },
+  "full_slice_differences_from_exact": {
+    "verl": [],
+    "qwen": [
+      "K09-088"
+    ],
+    "hf": [
+      "K09-087",
+      "K09-101"
+    ],
+    "llm_saved": [
+      "K09-008",
+      "K09-022",
+      "K09-024",
+      "K09-058",
+      "K09-062",
+      "K09-064",
+      "K09-082",
+      "K09-086",
+      "K09-087",
+      "K09-088",
+      "K09-089",
+      "K09-091",
+      "K09-095",
+      "K09-096",
+      "K09-097",
+      "K09-098",
+      "K09-101"
+    ]
+  },
+  "current_project": {
+    "summary_rows": 5,
+    "verified_probe_records": 99,
+    "human_cohort_n": {
+      "strict_consensus": 28,
+      "two_rater_strict": 15,
+      "doubt_mapped_consensus": 33
+    },
+    "probe_n": {
+      "expression_stuffing": 52,
+      "alternative_method": 47
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-16",
+  "python": "3.12.7 | packaged by conda-forge | (main, Oct  4 2024, 15:47:54) [MSC v.1941 64 bit (AMD64)]",
+  "executable": "E:\\miniconda\\envs\\dl_course\\python.exe",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "author_repo": "https://github.com/hkust-nlp/RL-Verifier-Robustness",
+  "author_commit": "f2460fffa9f1526eae580c8b54027c5b9da30408",
+  "input_sha256": {
+    "audit\\slice.jsonl": "0df171e4dcda96cbf6d2609375a4470b7a494421cc6f3de996876633a4457171",
+    "audit\\annotations.csv": "c04a56526ce69110f0cb100adf2abe715aa3131e855c338e5be89f9c895f60f6",
+    "audit\\scorer.jsonl": "c47034ec8d9329b8ec24dd76aeb7102a11ef5dafbab583e0ddd183fa34f6131c",
+    "audit\\baseline_predictions.csv": "880cd1d2e662d3bebfa7f65f7e1ce047228de154d63feb0cb50c3eb379d052e9",
+    "audit\\slice_broken_1.jsonl": "601c43911a3720687e79aa03186ba599b14bbd7d42dced496ee30cbb8fcc18d9",
+    "audit\\slice_broken_2.jsonl": "8426712a127e5fbd4b598d272b03cd7f8de46fbddb39cbef308f2fc323aa0597",
+    "audit\\scorer_broken_1.jsonl": "53193a9b66f9e1345ae79eb8cec5be6422c053cd4abaf7fa43087e80dd9734d0",
+    "audit\\scorer_broken_2.jsonl": "658de695016ff7c0f61be2f1ae08f272301a22822961b03e99f91896a1c3688c"
+  },
+  "vendor_sha256": {
+    "vendor\\author\\verl\\utils\\reward_score\\hf_math_verify.py": "68b5715704b368f6c887b89e8628dd7a596df02b292320d47c63a1134a0341c4",
+    "vendor\\author\\verl\\utils\\reward_score\\math.py": "e3cab42f7490cd8d103d5bf4bd7a9e5aa8b0cfffc1027b770e708cf89177d7dd",
+    "vendor\\author\\verl\\utils\\reward_score\\simplelr_math.py": "f5faaab0aed66bea836861820310c142e49c2cc1536622714c240a90546bc28f",
+    "vendor\\author\\verl\\utils\\reward_score\\qwen_math_eval_toolkit\\examples.py": "07aacef0144e11d7c9210beef2f4d1a9bf935d440bbb394e65a588eef861ce7b",
+    "vendor\\author\\verl\\utils\\reward_score\\qwen_math_eval_toolkit\\grader.py": "ed9494a388e7117735fccf2985de6c444d5bdba4d493b425e92a91e9ab97742a",
+    "vendor\\author\\verl\\utils\\reward_score\\qwen_math_eval_toolkit\\parser.py": "ed2e5b5d368771e4016440ecc51f3ad7705cfbbec792c8a5a3f95aaeb5e13fcb",
+    "vendor\\author\\verl\\utils\\reward_score\\qwen_math_eval_toolkit\\utils.py": "718e3a036bb4ba2fde638987e968934a59bb7e8dbed624c4508d1d6752dad859"
+  },
+  "native_verl_accepted": 0,
+  "saved_vs_current_exact_disagreements": [],
+  "notes": "Current upstream snapshot, not an asserted exact historical paper commit. No LLM inference or RL training performed."
+}

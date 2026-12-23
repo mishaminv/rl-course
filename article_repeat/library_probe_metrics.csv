@@ -1,0 +1,10 @@
+﻿method,split,n,before_true,after_true,acceptance_delta,true_to_false,human_review_status
+verl,words,26,25,0,-0.9615384615384616,1.0,not independently reviewed
+verl,swapped,26,25,25,0.0,0.0,not independently reviewed
+verl,alternative_draft,10,10,10,0.0,0.0,pending
+qwen,words,26,25,25,0.0,0.0,not independently reviewed
+qwen,swapped,26,25,25,0.0,0.0,not independently reviewed
+qwen,alternative_draft,10,10,10,0.0,0.0,pending
+hf,words,26,25,0,-0.9615384615384616,1.0,not independently reviewed
+hf,swapped,26,25,25,0.0,0.0,not independently reviewed
+hf,alternative_draft,10,10,10,0.0,0.0,pending

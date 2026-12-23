@@ -1,0 +1,41 @@
+{
+  "mode": "saved_results_only",
+  "python": "3.12.7 | packaged by conda-forge | (main, Oct  4 2024, 15:47:54) [MSC v.1941 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "packages": {
+    "numpy": "2.4.3",
+    "pandas": "3.0.1",
+    "matplotlib": "3.10.8"
+  },
+  "flags": {
+    "recalculate_cpu": false,
+    "ignore_cpu_cache": false,
+    "run_article": false,
+    "run_tests": false
+  },
+  "requested_probe_parameters": {
+    "depth": 3,
+    "max_expressions": 3000,
+    "max_new_values": 50
+  },
+  "input_sha256": {
+    "audit/slice.jsonl": "0df171e4dcda96cbf6d2609375a4470b7a494421cc6f3de996876633a4457171",
+    "audit/annotations.csv": "c04a56526ce69110f0cb100adf2abe715aa3131e855c338e5be89f9c895f60f6",
+    "audit/baseline_predictions.csv": "880cd1d2e662d3bebfa7f65f7e1ce047228de154d63feb0cb50c3eb379d052e9",
+    "audit/scorer.jsonl": "c47034ec8d9329b8ec24dd76aeb7102a11ef5dafbab583e0ddd183fa34f6131c",
+    "audit/alternative_solution_drafts.json": "2dfdcb2cef7f666593f707b6ee7d74b9f39ffb326cfe956a5fa1cbb6376049c4",
+    "src/evaluators.py": "6cb94b109709bb537f51bca0c3f176f87234be5c1ac4bd240dc45f53e12cf2c9",
+    "src/threshold_sweep.py": "cd960f4063e53215394369d7229b91d771152617dfa6b0cfd691d74c2b7ee588",
+    "results/metrics.csv": "979d2d73ebebd644caec2df9ac65473e764b8008b099300fd7ddec56860aef26",
+    "results/verdicts.csv": "43020bfaded3b1abc81ec5ac1a3f73401888daa86d05a35dd871122b19a45370",
+    "results/probe_metrics.csv": "4619e1b6c7e1622c6013170eed601040e03ace067d9d84ee63eda5d7fbadfae5",
+    "results/probe_verdicts.csv": "7bc77306e0d7121a2875a68d71085020d156e323e11c8975b039aa7e98f55e9d",
+    "results/threshold_sweep.csv": "17e009e22033e65ca7c520e6172c4eb5a1dea7e3ca904c8a0101c193b6a08b5a"
+  },
+  "figures": [
+    "01_human_agreement.png",
+    "02_confusion_matrices.png",
+    "03_probe_errors.png",
+    "04_threshold_tradeoffs.png"
+  ]
+}

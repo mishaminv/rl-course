@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-16",
+  "generator": "Codex assistant in the current conversation",
+  "provider_model_id": null,
+  "temperature": null,
+  "seed": null,
+  "batch_count": 1,
+  "alternatives_per_problem": 1,
+  "n": 10,
+  "input_file": "alternative_inputs.jsonl",
+  "prompt_file": "alternative_prompt.txt",
+  "external_api_called": false,
+  "independent_human_review": false,
+  "selection": "10 named existing tasks with at least one strict human true and no strict false; 6 have two strict true annotations",
+  "notes": "Exact backend model ID and sampling settings are not exposed in this conversation. Arithmetic checks do not prove semantic correctness; SOTA status is not measured."
+}

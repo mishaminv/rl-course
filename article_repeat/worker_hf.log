@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "E:\miniconda\envs\dl_course\Lib\multiprocessing\spawn.py", line 113, in spawn_main
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "E:\miniconda\envs\dl_course\Lib\multiprocessing\spawn.py", line 113, in spawn_main
+    new_handle = reduction.duplicate(pipe_handle,
+    new_handle = reduction.duplicate(pipe_handle,
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\miniconda\envs\dl_course\Lib\multiprocessing\reduction.py", line 79, in duplicate
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\miniconda\envs\dl_course\Lib\multiprocessing\reduction.py", line 79, in duplicate
+    return _winapi.DuplicateHandle(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 6] Неверный дескриптор
+    return _winapi.DuplicateHandle(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 6] Неверный дескриптор
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "E:\miniconda\envs\dl_course\Lib\multiprocessing\spawn.py", line 113, in spawn_main
+    new_handle = reduction.duplicate(pipe_handle,
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\miniconda\envs\dl_course\Lib\multiprocessing\reduction.py", line 79, in duplicate
+    return _winapi.DuplicateHandle(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 6] Неверный дескриптор

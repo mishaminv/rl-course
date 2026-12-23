@@ -4,3 +4,6 @@ pandas>=2.0
 tqdm>=4.66
 numpy>=1.26
 num2words>=0.5.14
+matplotlib>=3.8,<4
+ipykernel>=6,<8
+psutil>=7,<8

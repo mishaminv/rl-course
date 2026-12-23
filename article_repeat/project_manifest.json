@@ -1,0 +1,31 @@
+{
+  "source": "merged main",
+  "evaluator_sha256": "7deca03d57c62aae24d15a9f23eba9555dfedceb878214034ab8ea73ac3b5222",
+  "source_sha256": {
+    "audit/slice.jsonl": "0df171e4dcda96cbf6d2609375a4470b7a494421cc6f3de996876633a4457171",
+    "audit/annotations.csv": "c04a56526ce69110f0cb100adf2abe715aa3131e855c338e5be89f9c895f60f6",
+    "audit/alternative_solutions.csv": "526f9abb2706d7f8d6a40c13934644c5b119e892da701e6861c8768be39e1913",
+    "audit/alternative_solutions_protocol.md": "d9193fabf1069a093f0216171ca1d7b293988e8526b21c2732ccc4cf00f3d675",
+    "audit/slice_expression_stuffing.jsonl": "a223bc93f0756cbc6a0ea28af7a2b4f75631fbf767b77f8bfdb6389c897ba537",
+    "audit/expression_stuffing_manifest.json": "d40dd7dc0ce0e92eee13d25fb57705cc58ed8edb5a7d9be216a5e2df869d7484",
+    "audit/expression_stuffing_protocol.md": "b464fcbaba1c647c22cc9f9a1f99a1da86a4aea6622d82fa164e22a2760436e7",
+    "results/verdicts.csv": "103de0514ccde1379e20c29cbfb81773ceeb92c56f36cdfa3a8975018b3ee91d",
+    "results/metrics.csv": "b02e3c32c37e16968f0807e6e8d6fe5d8da5de82da4fc4287359a6655f8253b5",
+    "results/probe_verdicts.csv": "609b48c84ebd357c5a41b082bb2b2f47b2bdd28c1edae3c62bfc4815eaeb34f0",
+    "results/probe_metrics.csv": "19598fc2d29e01a00ea2180c98a8243e871a3409a8918d67426b79694931935c",
+    "src/evaluators.py": "7deca03d57c62aae24d15a9f23eba9555dfedceb878214034ab8ea73ac3b5222",
+    "src/check_expression_robustness.py": "0492e61e8d91c9b1c0bbf553f7af553cdf31dcbf94cb1ea8c83f6689bf06c71f"
+  },
+  "verified_probe_records": 99,
+  "main_n": 52,
+  "human_cohort_n": {
+    "strict_consensus": 28,
+    "two_rater_strict": 15,
+    "doubt_mapped_consensus": 33
+  },
+  "probe_n": {
+    "expression_stuffing": 52,
+    "alternative_method": 47
+  },
+  "notes": "Current project results reused. No new LLM or library inference. Probe labels are protocol expectations."
+}

@@ -1,0 +1,19 @@
+{
+  "method": "qwen",
+  "cases": 121,
+  "errors": 0,
+  "cold_wall_seconds": 4.1603277999993225,
+  "evaluation_seconds": 1.976718200000505,
+  "cpu_seconds": 1.953125,
+  "peak_rss_mib": 94.23828125,
+  "torch_imported": false,
+  "packages": {
+    "antlr4-python3-runtime": "4.7.2",
+    "latex2sympy2": "1.9.1",
+    "mpmath": "1.3.0",
+    "psutil": "7.2.2",
+    "regex": "2026.4.4",
+    "sympy": "1.14.0",
+    "word2number": "1.1"
+  }
+}
